@@ -1,0 +1,87 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #050810;
+    color: #e8edf5;
+}
+
+.api-container {
+    width: 90%;
+    max-width: 900px;
+    margin: auto;
+    padding: 80px 0;
+}
+
+.label {
+    color: #66d9ff;
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+h1 {
+    color: #66d9ff;
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.intro {
+    color: #aab3c0;
+    line-height: 1.6;
+    max-width: 650px;
+}
+
+.api-card {
+    margin-top: 40px;
+    padding: 30px;
+    background-color: #0b111c;
+    border: 1px solid #1e2c3d;
+}
+
+.api-card h2 {
+    color: #9bdcff;
+}
+
+.api-route {
+    margin-top: 25px;
+    padding: 20px;
+    background-color: #111927;
+    border-left: 4px solid #66d9ff;
+}
+
+.api-route h3 {
+    margin-top: 0;
+    color: #ffffff;
+}
+
+.api-route p {
+    color: #aab3c0;
+}
+
+.api-route a {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 10px 16px;
+    background-color: #66d9ff;
+    color: #050810;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.api-route a:hover {
+    background-color: #9bdcff;
+}
+
+@media (max-width: 700px) {
+    h1 {
+        font-size: 36px;
+    }
+
+    .api-container {
+        padding: 50px 0;
+    }
+}
