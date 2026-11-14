@@ -1,10 +1,12 @@
 const express = require("express");
 const cors = require("cors");
+const Joi = require("joi");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
+app.use(express.json());
 app.use(express.static("public"));
 
 const weapons = [
@@ -52,8 +54,40 @@ const weapons = [
     }
 ];
 
+const weaponSchema = Joi.object({
+    name: Joi.string().min(3).max(50).required(),
+    description: Joi.string().min(10).max(200).required(),
+    image: Joi.string().required()
+});
+
 app.get("/api/weapons", (req, res) => {
     res.json(weapons);
+});
+
+app.post("/api/weapons", (req, res) => {
+    const { error } = weaponSchema.validate(req.body);
+
+    if (error) {
+        return res.status(400).json({
+            success: false,
+            message: error.details[0].message
+        });
+    }
+
+    const newWeapon = {
+        id: weapons.length + 1,
+        name: req.body.name,
+        description: req.body.description,
+        image: req.body.image
+    };
+
+    weapons.push(newWeapon);
+
+    res.status(201).json({
+        success: true,
+        message: "Weapon added successfully.",
+        weapon: newWeapon
+    });
 });
 
 app.listen(PORT, () => {
