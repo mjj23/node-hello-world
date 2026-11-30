@@ -60,10 +60,14 @@ const weaponSchema = Joi.object({
     image: Joi.string().required()
 });
 
+
+// GET ALL WEAPONS
 app.get("/api/weapons", (req, res) => {
     res.json(weapons);
 });
 
+
+// ADD NEW WEAPON
 app.post("/api/weapons", (req, res) => {
     const { error } = weaponSchema.validate(req.body);
 
@@ -74,8 +78,13 @@ app.post("/api/weapons", (req, res) => {
         });
     }
 
+    const newId =
+        weapons.length > 0
+            ? Math.max(...weapons.map((weapon) => weapon.id)) + 1
+            : 1;
+
     const newWeapon = {
-        id: weapons.length + 1,
+        id: newId,
         name: req.body.name,
         description: req.body.description,
         image: req.body.image
@@ -89,6 +98,73 @@ app.post("/api/weapons", (req, res) => {
         weapon: newWeapon
     });
 });
+
+
+// EDIT WEAPON
+app.put("/api/weapons/:id", (req, res) => {
+    const weaponId = parseInt(req.params.id);
+
+    const weaponIndex = weapons.findIndex(
+        (weapon) => weapon.id === weaponId
+    );
+
+    if (weaponIndex === -1) {
+        return res.status(404).json({
+            success: false,
+            message: "Weapon not found."
+        });
+    }
+
+    const { error } = weaponSchema.validate(req.body);
+
+    if (error) {
+        return res.status(400).json({
+            success: false,
+            message: error.details[0].message
+        });
+    }
+
+    const updatedWeapon = {
+        id: weaponId,
+        name: req.body.name,
+        description: req.body.description,
+        image: req.body.image
+    };
+
+    weapons[weaponIndex] = updatedWeapon;
+
+    res.status(200).json({
+        success: true,
+        message: "Weapon updated successfully.",
+        weapon: updatedWeapon
+    });
+});
+
+
+// DELETE WEAPON
+app.delete("/api/weapons/:id", (req, res) => {
+    const weaponId = parseInt(req.params.id);
+
+    const weaponIndex = weapons.findIndex(
+        (weapon) => weapon.id === weaponId
+    );
+
+    if (weaponIndex === -1) {
+        return res.status(404).json({
+            success: false,
+            message: "Weapon not found."
+        });
+    }
+
+    const deletedWeapon = weapons.splice(weaponIndex, 1)[0];
+
+    res.status(200).json({
+        success: true,
+        message: "Weapon deleted successfully.",
+        weapon: deletedWeapon
+    });
+});
+
 
 app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
